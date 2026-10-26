@@ -1,7 +1,7 @@
 # Technical Specification: Deterministic Sequence Diagrams Engine (joaju-sequence)
 
 - **Ticket:** #1 (linked to joaju#60)
-- **Branch:** `1-feat-sequence-motor-deterministico-de-diagramas-de-sequencia`
+- **Branch:** `feat/1-sequence-engine`
 - **Standard:** GOST DD-TDD v1.1.0
 - **Status:** Phase 3: Spec (Review & Discussion)
 
