@@ -11,8 +11,14 @@ fn test_render_svg_output() {
 
     let svg = render_sequence_svg(source).expect("SVG rendering should succeed");
     assert!(svg.starts_with("<svg"), "Output must start with <svg");
-    assert!(svg.contains("Sistema A"), "Must contain participant A label");
-    assert!(svg.contains("Sistema B"), "Must contain participant B label");
+    assert!(
+        svg.contains("Sistema A"),
+        "Must contain participant A label"
+    );
+    assert!(
+        svg.contains("Sistema B"),
+        "Must contain participant B label"
+    );
     assert!(svg.contains("Ping"), "Must contain message label");
     assert!(svg.contains("Pong"), "Must contain message label");
 }

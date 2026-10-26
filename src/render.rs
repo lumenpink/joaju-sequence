@@ -146,8 +146,14 @@ fn render_diagram_svg(diagram: &SequenceDiagram) -> Result<String, String> {
 
         let (marker, dash) = match msg.arrow {
             ArrowType::Sync => (r#"marker-end="url(#arrow-solid)""#, ""),
-            ArrowType::Async => (r#"marker-end="url(#arrow-open)""#, r#"stroke-dasharray="4 3""#),
-            ArrowType::Reply => (r#"marker-end="url(#arrow-open)""#, r#"stroke-dasharray="4 3""#),
+            ArrowType::Async => (
+                r#"marker-end="url(#arrow-open)""#,
+                r#"stroke-dasharray="4 3""#,
+            ),
+            ArrowType::Reply => (
+                r#"marker-end="url(#arrow-open)""#,
+                r#"stroke-dasharray="4 3""#,
+            ),
             ArrowType::DottedReply => (r#"marker-end="url(#arrow-solid)""#, ""),
         };
 
