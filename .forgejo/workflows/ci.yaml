@@ -24,15 +24,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: "Configure Sovereign Cargo Registries"
+      - name: "Configure Cargo Registries"
+        env:
+          TOKEN: ${{ secrets.REGISTRY_TOKEN || secrets.GAMBI_2LP_IN_TOKEN || secrets.LUMEN_REGISTRY_TOKEN || secrets.FORGEJO_TOKEN }}
         run: |
           mkdir -p "$HOME/.cargo"
           printf '[registries.gambi]\nindex = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"\n' > "$HOME/.cargo/config.toml"
           printf '[registries.lumen]\nindex = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"\n' >> "$HOME/.cargo/config.toml"
-          TOKEN="${{ secrets.FORGEJO_TOKEN }}"
-          [ -z "$TOKEN" ] && TOKEN="${{ secrets.LUMEN_REGISTRY_TOKEN }}"
           if [ -n "$TOKEN" ]; then
-            printf '[registries.gambi]\ntoken = "%s"\n[registries.lumen]\ntoken = "%s"\n' "$TOKEN" "$TOKEN" > "$HOME/.cargo/credentials.toml"
+            RAW_TOKEN="${TOKEN#Bearer }"
+            printf '[registries.gambi]\ntoken = "Bearer %s"\n[registries.lumen]\ntoken = "Bearer %s"\n' "$RAW_TOKEN" "$RAW_TOKEN" > "$HOME/.cargo/credentials.toml"
           fi
 
       - name: "Format Check"
@@ -61,17 +62,16 @@ jobs:
       - name: "Checkout repository"
         uses: actions/checkout@v4
 
-      - name: "Configure Sovereign Cargo Credentials"
+      - name: "Configure Cargo Credentials"
         env:
-          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
-          LUMEN_TOKEN: ${{ secrets.LUMEN_REGISTRY_TOKEN }}
+          TOKEN: ${{ secrets.REGISTRY_TOKEN || secrets.GAMBI_2LP_IN_TOKEN || secrets.LUMEN_REGISTRY_TOKEN || secrets.FORGEJO_TOKEN }}
         run: |
           mkdir -p "$HOME/.cargo"
           printf '[registries.gambi]\nindex = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"\n' > "$HOME/.cargo/config.toml"
           printf '[registries.lumen]\nindex = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"\n' >> "$HOME/.cargo/config.toml"
-          TOKEN="${FORGEJO_TOKEN:-$LUMEN_TOKEN}"
           if [ -n "$TOKEN" ]; then
-            printf '[registries.gambi]\ntoken = "%s"\n[registries.lumen]\ntoken = "%s"\n' "$TOKEN" "$TOKEN" > "$HOME/.cargo/credentials.toml"
+            RAW_TOKEN="${TOKEN#Bearer }"
+            printf '[registries.gambi]\ntoken = "Bearer %s"\n[registries.lumen]\ntoken = "Bearer %s"\n' "$RAW_TOKEN" "$RAW_TOKEN" > "$HOME/.cargo/credentials.toml"
           fi
 
       - name: "Publish Crate to Sovereign Cargo Registry"
