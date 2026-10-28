@@ -14,6 +14,10 @@ fn test_ci_workflow_uses_gost_cross_container() {
     );
     assert!(
         ci_yaml.contains("sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"),
-        "CI workflow must configure sovereign cargo registry"
+        "CI workflow must configure cargo registry"
+    );
+    assert!(
+        ci_yaml.contains("Bearer"),
+        "CI workflow must configure cargo token with Bearer prefix"
     );
 }
