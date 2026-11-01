@@ -2,8 +2,7 @@
 
 #[test]
 fn test_ci_workflow_uses_gost_cross_container() {
-    let ci_yaml =
-        std::fs::read_to_string(".forgejo/workflows/ci.yml").expect("ci.yml must exist");
+    let ci_yaml = std::fs::read_to_string(".forgejo/workflows/ci.yml").expect("ci.yml must exist");
     assert!(
         ci_yaml.contains("gambi.2lp.in/lumen/gost-ci-cross:latest"),
         "CI workflow must use container gambi.2lp.in/lumen/gost-ci-cross:latest"
