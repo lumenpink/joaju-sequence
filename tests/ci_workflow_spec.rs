@@ -1,12 +1,12 @@
-//! Specification test for Sovereign CI workflow in joaju-sequence.
+//! Specification test for CI workflow in joaju-sequence.
 
 #[test]
 fn test_ci_workflow_uses_gost_cross_container() {
     let ci_yaml =
-        std::fs::read_to_string(".forgejo/workflows/ci.yaml").expect("ci.yaml must exist");
+        std::fs::read_to_string(".forgejo/workflows/ci.yml").expect("ci.yml must exist");
     assert!(
         ci_yaml.contains("gambi.2lp.in/lumen/gost-ci-cross:latest"),
-        "CI workflow must use sovereign container gambi.2lp.in/lumen/gost-ci-cross:latest"
+        "CI workflow must use container gambi.2lp.in/lumen/gost-ci-cross:latest"
     );
     assert!(
         ci_yaml.contains("ubuntu-latest"),
