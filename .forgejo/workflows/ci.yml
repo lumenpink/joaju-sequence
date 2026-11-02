@@ -77,3 +77,10 @@ jobs:
       - name: "Publish Crate to Centralized Cargo Registry"
         run: |
           cargo publish --registry gambi --allow-dirty || cargo publish --registry lumen --allow-dirty || echo "::warning::Versao ja publicada ou falha tolerada no registry."
+
+      - name: "Notify Kombinat Daemon of Release Cascade"
+        run: |
+          VERSION=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          curl -s -X POST http://127.0.0.1:4040/api/cascade/dispatch \
+            -H "Content-Type: application/json" \
+            -d "{\"package\": \"joaju-sequence\", \"version\": \"${VERSION}\"}" || echo "::warning::Falha ao notificar Kombinat daemon."
