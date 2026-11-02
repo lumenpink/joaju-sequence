@@ -14,3 +14,9 @@ Além disso, a crate deve exportar `pub const VERSION: &str` no `src/lib.rs`.
 - Fase 4: Teste comprovadamente falho cobrindo `VERSION` e o step de notificação do Kombinat no workflow.
 - Fase 5: Implementação funcional.
 - Fase 8: Testes verdes, clippy limpo, `cccp check --strict`.
+
+## 4. Status de Conclusão
+- [x] Step de notificação do Kombinat configurado em `.forgejo/workflows/ci.yml`.
+- [x] `pub const VERSION: &str` exportado em `src/lib.rs`.
+- [x] Suíte de testes 100% verde (`cargo test`).
+- [x] 100% de conformidade Gosplan (`cccp check --strict`).
