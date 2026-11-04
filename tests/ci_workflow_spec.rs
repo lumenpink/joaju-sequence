@@ -19,4 +19,12 @@ fn test_ci_workflow_uses_gost_cross_container() {
         ci_yaml.contains("Bearer"),
         "CI workflow must configure cargo token with Bearer prefix"
     );
+    assert!(
+        !ci_yaml.contains("jq "),
+        "CI workflow must not use jq command which is missing in CI container"
+    );
+    assert!(
+        !ci_yaml.contains("[registries.lumen]"),
+        "CI workflow must not configure duplicate lumen registry"
+    );
 }

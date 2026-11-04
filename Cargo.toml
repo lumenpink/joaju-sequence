@@ -1,6 +1,6 @@
 [package]
 name = "joaju-sequence"
-version = "0.1.0-dev.26+20261102.ea8fd5f"
+version = "0.1.0-dev.27+20261104.f3faa6c"
 edition = "2021"
 description = "Deterministic temporal sequence diagrams generator for Typst and SVG in Rust"
 license = "Apache-2.0"
