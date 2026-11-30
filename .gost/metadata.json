@@ -1,0 +1,14 @@
+{
+  "abstract": "Projeto joaju-sequence governado conforme a norma técnica GOST.",
+  "schema_version": 1,
+  "site_type": "library",
+  "slug": "joaju-sequence",
+  "summary": "Módulo joaju-sequence do ecossistema Joaju",
+  "tagline": "Repositório joaju-sequence",
+  "tags": [
+    "gost",
+    "rust",
+    "joaju"
+  ],
+  "title": "joaju-sequence"
+}

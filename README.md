@@ -23,3 +23,7 @@ cccp check
 ## 📄 Licença
 
 Distribuído sob a licença [Apache-2.0](./LICENSE).
+
+---
+
+Mantido por [lumen.pink](https://lumen.pink) sob o perfil transfeminista **Lilya**.
